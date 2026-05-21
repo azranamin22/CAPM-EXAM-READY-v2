@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CAPM Exam Prep - Master Your Certification</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>CAPM Exam Prep</span>
+            </div>
+            <nav class="nav">
+                <a href="#dashboard" class="nav-link active" data-section="dashboard">
+                    <i class="fas fa-chart-line"></i> Dashboard
+                </a>
+                <a href="#learn" class="nav-link" data-section="learn">
+                    <i class="fas fa-book"></i> Learn
+                </a>
+                <a href="#quiz" class="nav-link" data-section="quiz">
+                    <i class="fas fa-question-circle"></i> Quiz
+                </a>
+                <a href="#exam" class="nav-link" data-section="exam">
+                    <i class="fas fa-clipboard-check"></i> Mock Exam
+                </a>
+                <a href="#flashcards" class="nav-link" data-section="flashcards">
+                    <i class="fas fa-layer-group"></i> Flashcards
+                </a>
+                <a href="#planner" class="nav-link" data-section="planner">
+                    <i class="fas fa-calendar-alt"></i> Study Plan
+                </a>
+            </nav>
+            <div class="header-actions">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="globalSearch" placeholder="Search topics...">
+                </div>
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <div class="user-profile">
+                    <div class="level-badge">Level <span id="userLevel">1</span></div>
+                    <div class="points-badge"><i class="fas fa-star"></i> <span id="userPoints">0</span></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h3>Knowledge Areas</h3>
+                <button class="collapse-btn" id="collapseSidebar">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+            </div>
+            <div class="sidebar-content">
+                <div class="domain-list">
+                    <div class="domain-item" data-domain="integration">
+                        <i class="fas fa-puzzle-piece"></i>
+                        <span>Integration Management</span>
+                        <div class="progress-indicator" data-progress="0"></div>
+                    </div>
+                    <div class="domain-item" data-domain="scope">
+                        <i class="fas fa-bullseye"></i>
+                        <span>Scope Management</span>
+                        <div class="progress-indicator" data-progress="0"></div>
+                    </div>
+                    <div class="domain-item" data-domain="schedule">
+                        <i class="fas fa-clock"></i>
+                        <span>Schedule Management</span>
+                        <div class="progress-indicator" data-progress="0"></div>
+                    </div>
+                    <div class="domain-item" data-domain="cost">
+                        <i class="fas fa-dollar-sign"></i>
+                        <span>Cost Management</span>
+                        <div class="progress-indicator" data-progress="0"></div>
+                    </div>
+                    <div class="domain-item" data-domain="quality">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Quality Management</span>
+                        <div class="progress-indicator" data-progress="0"></div>
+                    </div>
+                    <div class="domain-item" data-domain="resource">
+                        <i class="fas fa-users"></i>
+                        <span>Resource Management</span>
+                        <div class="progress-indicator" data-progress="0"></div>
+                    </div>
+                    <div class="domain-item" data-domain="communication">
+                        <i class="fas fa-comments"></i>
+                        <span>Communication Management</span>
+                        <div class="progress-indicator" data-progress="0"></div>
+                    </div>
+                    <div class="domain-item" data-domain="risk">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <span>Risk Management</span>
+                        <div class="progress-indicator" data-progress="0"></div>
+                    </div>
+                    <div class="domain-item" data-domain="procurement">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span>Procurement Management</span>
+                        <div class="progress-indicator" data-progress="0"></div>
+                    </div>
+                    <div class="domain-item" data-domain="stakeholder">
+                        <i class="fas fa-handshake"></i>
+                        <span>Stakeholder Management</span>
+                        <div class="progress-indicator" data-progress="0"></div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Content Area -->
+        <div class="content-area">
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="section active">
+                <div class="section-header">
+                    <h1>Welcome Back, Future CAPM!</h1>
+                    <p>Track your progress and stay on top of your exam preparation</p>
+                </div>
+
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                            <i class="fas fa-book-open"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="completedTopics">0</h3>
+                            <p>Topics Completed</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                            <i class="fas fa-question-circle"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="quizzesCompleted">0</h3>
+                            <p>Quizzes Taken</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                            <i class="fas fa-percentage"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="avgScore">0%</h3>
+                            <p>Average Score</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="examReadiness">0%</h3>
+                            <p>Exam Readiness</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Progress Overview -->
+                <div class="dashboard-grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Domain Progress</h2>
+                        </div>
+                        <div class="card-body">
+                            <div id="domainProgressChart"></div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Performance Trends</h2>
+                        </div>
+                        <div class="card-body">
+                            <canvas id="performanceChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recommendations -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-lightbulb"></i> Smart Recommendations</h2>
+                    </div>
+                    <div class="card-body">
+                        <div id="recommendations"></div>
+                    </div>
+                </div>
+
+                <!-- Achievements -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-medal"></i> Achievements & Badges</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="badges-grid" id="badgesGrid"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Learn Section -->
+            <section id="learn" class="section">
+                <div class="section-header">
+                    <h1>Learning Modules</h1>
+                    <p>Master all CAPM knowledge areas with comprehensive content</p>
+                </div>
+
+                <div class="learning-content">
+                    <div class="domain-selector">
+                        <button class="domain-btn active" data-domain="integration">Integration</button>
+                        <button class="domain-btn" data-domain="scope">Scope</button>
+                        <button class="domain-btn" data-domain="schedule">Schedule</button>
+                        <button class="domain-btn" data-domain="cost">Cost</button>
+                        <button class="domain-btn" data-domain="quality">Quality</button>
+                        <button class="domain-btn" data-domain="resource">Resource</button>
+                        <button class="domain-btn" data-domain="communication">Communication</button>
+                        <button class="domain-btn" data-domain="risk">Risk</button>
+                        <button class="domain-btn" data-domain="procurement">Procurement</button>
+                        <button class="domain-btn" data-domain="stakeholder">Stakeholder</button>
+                    </div>
+
+                    <div id="learningModuleContent" class="module-content"></div>
+                </div>
+            </section>
+
+            <!-- Quiz Section -->
+            <section id="quiz" class="section">
+                <div class="section-header">
+                    <h1>Practice Quizzes</h1>
+                    <p>Test your knowledge with targeted quizzes</p>
+                </div>
+
+                <div class="quiz-container">
+                    <div class="quiz-setup" id="quizSetup">
+                        <div class="card">
+                            <div class="card-header">
+                                <h2>Configure Your Quiz</h2>
+                            </div>
+                            <div class="card-body">
+                                <div class="form-group">
+                                    <label>Select Domain:</label>
+                                    <select id="quizDomain" class="form-control">
+                                        <option value="all">All Domains (Mixed)</option>
+                                        <option value="integration">Integration Management</option>
+                                        <option value="scope">Scope Management</option>
+                                        <option value="schedule">Schedule Management</option>
+                                        <option value="cost">Cost Management</option>
+                                        <option value="quality">Quality Management</option>
+                                        <option value="resource">Resource Management</option>
+                                        <option value="communication">Communication Management</option>
+                                        <option value="risk">Risk Management</option>
+                                        <option value="procurement">Procurement Management</option>
+                                        <option value="stakeholder">Stakeholder Management</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Difficulty Level:</label>
+                                    <div class="difficulty-selector">
+                                        <button class="difficulty-btn active" data-difficulty="easy">Easy</button>
+                                        <button class="difficulty-btn" data-difficulty="medium">Medium</button>
+                                        <button class="difficulty-btn" data-difficulty="hard">Hard</button>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label>Number of Questions:</label>
+                                    <input type="number" id="quizQuestions" class="form-control" value="10" min="5" max="50">
+                                </div>
+                                <button class="btn btn-primary btn-large" id="startQuiz">
+                                    <i class="fas fa-play"></i> Start Quiz
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="quiz-active" id="quizActive" style="display: none;">
+                        <div class="quiz-header">
+                            <div class="quiz-progress">
+                                <span>Question <span id="currentQuestion">1</span> of <span id="totalQuestions">10</span></span>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" id="quizProgressBar"></div>
+                                </div>
+                            </div>
+                            <div class="quiz-score">
+                                Score: <span id="currentScore">0</span>/<span id="maxScore">0</span>
+                            </div>
+                        </div>
+
+                        <div class="quiz-question-card">
+                            <div class="question-text" id="questionText"></div>
+                            <div class="question-options" id="questionOptions"></div>
+                            <div class="question-feedback" id="questionFeedback" style="display: none;"></div>
+                        </div>
+
+                        <div class="quiz-actions">
+                            <button class="btn btn-secondary" id="prevQuestion" disabled>
+                                <i class="fas fa-arrow-left"></i> Previous
+                            </button>
+                            <button class="btn btn-primary" id="submitAnswer">
+                                Submit Answer
+                            </button>
+                            <button class="btn btn-primary" id="nextQuestion" style="display: none;">
+                                Next <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="quiz-results" id="quizResults" style="display: none;">
+                        <div class="results-card">
+                            <div class="results-header">
+                                <i class="fas fa-trophy"></i>
+                                <h2>Quiz Complete!</h2>
+                            </div>
+                            <div class="results-score">
+                                <div class="score-circle">
+                                    <span id="finalScore">0</span>%
+                                </div>
+                                <p id="scoreMessage"></p>
+                            </div>
+                            <div class="results-breakdown" id="resultsBreakdown"></div>
+                            <div class="results-actions">
+                                <button class="btn btn-primary" id="retakeQuiz">
+                                    <i class="fas fa-redo"></i> Retake Quiz
+                                </button>
+                                <button class="btn btn-secondary" id="reviewAnswers">
+                                    <i class="fas fa-eye"></i> Review Answers
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Mock Exam Section -->
+            <section id="exam" class="section">
+                <div class="section-header">
+                    <h1>Mock Exam Simulator</h1>
+                    <p>Experience a real CAPM exam environment</p>
+                </div>
+
+                <div class="exam-container">
+                    <div class="exam-intro" id="examIntro">
+                        <div class="card">
+                            <div class="card-header">
+                                <h2>CAPM Mock Examination</h2>
+                            </div>
+                            <div class="card-body">
+                                <div class="exam-info">
+                                    <div class="info-item">
+                                        <i class="fas fa-question-circle"></i>
+                                        <div>
+                                            <strong>Questions:</strong>
+                                            <p>100 multiple-choice questions</p>
+                                        </div>
+                                    </div>
+                                    <div class="info-item">
+                                        <i class="fas fa-clock"></i>
+                                        <div>
+                                            <strong>Time Limit:</strong>
+                                            <p>180 minutes (3 hours)</p>
+                                        </div>
+                                    </div>
+                                    <div class="info-item">
+                                        <i class="fas fa-check-circle"></i>
+                                        <div>
+                                            <strong>Passing Score:</strong>
+                                            <p>70% or higher</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="exam-instructions">
+                                    <h3>Instructions:</h3>
+                                    <ul>
+                                        <li>Answer all questions to the best of your ability</li>
+                                        <li>You can mark questions for review and return to them later</li>
+                                        <li>The timer will count down from 180 minutes</li>
+                                        <li>Your progress is saved automatically</li>
+                                        <li>Submit when ready or when time expires</li>
+                                    </ul>
+                                </div>
+                                <button class="btn btn-primary btn-large" id="startExam">
+                                    <i class="fas fa-play"></i> Start Mock Exam
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="exam-active" id="examActive" style="display: none;">
+                        <div class="exam-header">
+                            <div class="exam-timer">
+                                <i class="fas fa-clock"></i>
+                                <span id="examTimer">03:00:00</span>
+                            </div>
+                            <div class="exam-progress-info">
+                                Question <span id="examCurrentQ">1</span> of <span id="examTotalQ">100</span>
+                            </div>
+                            <button class="btn btn-warning" id="submitExam">
+                                <i class="fas fa-paper-plane"></i> Submit Exam
+                            </button>
+                        </div>
+
+                        <div class="exam-content">
+                            <div class="exam-question" id="examQuestion"></div>
+                            <div class="exam-navigation">
+                                <button class="btn btn-secondary" id="examPrev">
+                                    <i class="fas fa-arrow-left"></i> Previous
+                                </button>
+                                <button class="btn btn-secondary" id="markForReview">
+                                    <i class="fas fa-flag"></i> Mark for Review
+                                </button>
+                                <button class="btn btn-primary" id="examNext">
+                                    Next <i class="fas fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="exam-sidebar">
+                            <h3>Question Navigator</h3>
+                            <div class="question-grid" id="questionGrid"></div>
+                            <div class="legend">
+                                <div class="legend-item">
+                                    <span class="legend-box answered"></span> Answered
+                                </div>
+                                <div class="legend-item">
+                                    <span class="legend-box marked"></span> Marked
+                                </div>
+                                <div class="legend-item">
+                                    <span class="legend-box unanswered"></span> Unanswered
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="exam-results" id="examResults" style="display: none;"></div>
+                </div>
+            </section>
+
+            <!-- Flashcards Section -->
+            <section id="flashcards" class="section">
+                <div class="section-header">
+                    <h1>Flashcards</h1>
+                    <p>Master key concepts with interactive flashcards</p>
+                </div>
+
+                <div class="flashcards-container">
+                    <div class="flashcard-controls">
+                        <select id="flashcardDomain" class="form-control">
+                            <option value="all">All Domains</option>
+                            <option value="integration">Integration Management</option>
+                            <option value="scope">Scope Management</option>
+                            <option value="schedule">Schedule Management</option>
+                            <option value="cost">Cost Management</option>
+                            <option value="quality">Quality Management</option>
+                            <option value="resource">Resource Management</option>
+                            <option value="communication">Communication Management</option>
+                            <option value="risk">Risk Management</option>
+                            <option value="procurement">Procurement Management</option>
+                            <option value="stakeholder">Stakeholder Management</option>
+                        </select>
+                        <div class="flashcard-stats">
+                            <span>Card <span id="currentCard">1</span> of <span id="totalCards">0</span></span>
+                        </div>
+                    </div>
+
+                    <div class="flashcard-deck">
+                        <div class="flashcard" id="flashcard">
+                            <div class="flashcard-inner">
+                                <div class="flashcard-front">
+                                    <div class="card-content" id="flashcardFront"></div>
+                                    <div class="flip-hint">Click to flip</div>
+                                </div>
+                                <div class="flashcard-back">
+                                    <div class="card-content" id="flashcardBack"></div>
+                                    <div class="flip-hint">Click to flip</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flashcard-actions">
+                        <button class="btn btn-secondary" id="prevCard">
+                            <i class="fas fa-arrow-left"></i> Previous
+                        </button>
+                        <button class="btn btn-success" id="knowCard">
+                            <i class="fas fa-check"></i> I Know This
+                        </button>
+                        <button class="btn btn-danger" id="dontKnowCard">
+                            <i class="fas fa-times"></i> Review Again
+                        </button>
+                        <button class="btn btn-secondary" id="nextCard">
+                            Next <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+
+                    <div class="flashcard-progress">
+                        <div class="progress-item">
+                            <span class="progress-label">Mastered:</span>
+                            <span class="progress-value" id="masteredCards">0</span>
+                        </div>
+                        <div class="progress-item">
+                            <span class="progress-label">Learning:</span>
+                            <span class="progress-value" id="learningCards">0</span>
+                        </div>
+                        <div class="progress-item">
+                            <span class="progress-label">New:</span>
+                            <span class="progress-value" id="newCards">0</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Study Planner Section -->
+            <section id="planner" class="section">
+                <div class="section-header">
+                    <h1>Study Planner</h1>
+                    <p>Structured sprint-based learning paths to exam success</p>
+                </div>
+
+                <div class="planner-container">
+                    <div class="plan-selector">
+                        <div class="plan-card" data-plan="7day">
+                            <div class="plan-icon">
+                                <i class="fas fa-bolt"></i>
+                            </div>
+                            <h3>7-Day Sprint</h3>
+                            <p>Intensive preparation for quick learners</p>
+                            <ul>
+                                <li>2-3 hours daily</li>
+                                <li>Fast-paced coverage</li>
+                                <li>Daily quizzes</li>
+                            </ul>
+                            <button class="btn btn-primary select-plan" data-plan="7day">Select Plan</button>
+                        </div>
+
+                        <div class="plan-card recommended" data-plan="14day">
+                            <div class="recommended-badge">Recommended</div>
+                            <div class="plan-icon">
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <h3>14-Day Sprint</h3>
+                            <p>Balanced approach with thorough coverage</p>
+                            <ul>
+                                <li>1-2 hours daily</li>
+                                <li>Comprehensive learning</li>
+                                <li>Practice & review</li>
+                            </ul>
+                            <button class="btn btn-primary select-plan" data-plan="14day">Select Plan</button>
+                        </div>
+                    </div>
+
+                    <div class="active-plan" id="activePlan" style="display: none;">
+                        <div class="plan-header">
+                            <h2 id="planTitle"></h2>
+                            <div class="plan-progress">
+                                <span>Day <span id="currentDay">1</span> of <span id="totalDays">14</span></span>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" id="planProgressBar"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="daily-tasks" id="dailyTasks"></div>
+
+                        <div class="plan-actions">
+                            <button class="btn btn-secondary" id="prevDay">
+                                <i class="fas fa-arrow-left"></i> Previous Day
+                            </button>
+                            <button class="btn btn-primary" id="completeDay">
+                                <i class="fas fa-check"></i> Complete Day
+                            </button>
+                            <button class="btn btn-secondary" id="nextDay">
+                                Next Day <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Scripts -->
+    <script src="js/data.js"></script>
+    <script src="js/quiz.js"></script>
+    <script src="js/flashcards.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/planner.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
